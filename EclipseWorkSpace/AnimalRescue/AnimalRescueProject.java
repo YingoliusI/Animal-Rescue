@@ -1,3 +1,6 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 public class AnimalRescueProject
 {
@@ -65,40 +68,7 @@ public class AnimalRescueProject
 	} //end of calculateWeeklyFood
 	
 	//Assigns each animal a weight category
-	public static String[] assignWeightCategory(double passedArray[]) 
-	{
-		//assign thresholds for each category
-		double smallThreshold = 20.0;
-		double mediumThreshold = 50.0;
-		double largeThreshold = 100.0;
-		
-		String category[] = new String[passedArray.length]; //create array for categories
-		
-		for (int i = 0; i < passedArray.length; i++)
-		{
-			if (passedArray[i] < smallThreshold && passedArray[i] > 0)
-			{
-				category[i] = "Small";
-			} 
-			else if (passedArray[i] > smallThreshold && passedArray[i] < mediumThreshold)
-			{
-				category[i] = "Medium";
-			}
-			else if (passedArray[i] > mediumThreshold && passedArray[i] < largeThreshold)
-			{
-				category[i] = "Large";
-			}
-			else if (passedArray[i] > largeThreshold)
-			{
-				category[i] = "Extra Large";
-			}
-			else
-			{
-				category[i] = "Error";
-			}
-		}
-		return category; 
-	} //end of assignWeightCategory
+	
  
 	public static void printAnimalSummary(String[] name, double[] weight, String[] weightCategory, double[] dailyFood, double[] weeklyFood)
 	{
@@ -206,6 +176,36 @@ class Animal //holds information for each animal
 	{
 		System.out.println("");
 	}
+	String findWeightCategory() //returns animal weight category
+	{
+			//assign thresholds for each category
+			double smallThreshold = 20.0;
+			double mediumThreshold = 50.0;
+			double largeThreshold = 100.0;
+			String category;
+			
+				if (this.weight < smallThreshold && this.weight > 0)
+				{
+					category = "Small";
+				} 
+				else if (this.weight > smallThreshold && this.weight < mediumThreshold)
+				{
+					category = "Medium";
+				}
+				else if (this.weight > mediumThreshold && this.weight < largeThreshold)
+				{
+					category = "Large";
+				}
+				else if (this.weight > largeThreshold)
+				{
+					category = "Extra Large";
+				}
+				else
+				{
+					category = "Error";
+				}
+			return category; 
+		} //end of assignWeightCategory
 } //end Animal class
 
 class Rescue
@@ -217,7 +217,8 @@ class Rescue
 	String getName() //getter for rescue name
 	{
 		return this.name;
-	}
+	}//end getter
+	
 	void addPet(Animal newPet) //constructs a new animal in animals array
 	{
 		if (numPets < animals.length)
@@ -228,5 +229,5 @@ class Rescue
 		{
 			System.out.println("Error: Cannot add new pet, " + this.name + " is full!");
 		}
-	} //end of addCar
+	} //end of addPet
 }
