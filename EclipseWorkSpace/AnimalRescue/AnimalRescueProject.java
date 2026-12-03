@@ -15,7 +15,6 @@ public class AnimalRescueProject
 			Rescue newRescue = new Rescue("Second Chance Rescue", 3); //make new dealership
 			rescueSetUp(fileName, newRescue); 
 			newRescue.displayAnimalResults();
-			System.out.println("\nMost Expensive Car:");
 			newRescue.displayAnimalsAtOrAboveAverageDailyFood(newRescue.calculateAverageDailyFood());
 			String outputFileName = newRescue.getRescueName() + ".txt";
 			newRescue.writeAnimalsToFile(outputFileName);
@@ -34,8 +33,7 @@ public class AnimalRescueProject
 				+ "Reads animal information from a text file\r\n"
 				+ "Displays each animal's weight category and weekly food\r\n"
 				+ "Calculates average daily and total weekly food\r\n"
-				+ "Writes rescue information and analysis to a file\r\n"
-				+ "");
+				+ "Writes rescue information and analysis to a file\r\n");
 	}
 	
 	public static void rescueSetUp(String fileName, Rescue newRescue) throws FileNotFoundException 
@@ -133,10 +131,10 @@ class Animal //holds information for each animal
 	
 	void displayDetails()
 	{
-		System.out.println("Animal Name:" + name);
-		System.out.println("Animal Species:" + species);
-		System.out.println("Animal daily food amount:" + dailyFood);
-		System.out.println("Animal weekly food amount" + getWeeklyFood());
+		System.out.println("Animal Name: " + name);
+		System.out.println("Animal Species: " + species);
+		System.out.println("Animal daily food amount: " + dailyFood);
+		System.out.println("Animal weekly food amount: " + getWeeklyFood());
 	}
 	String findWeightCategory() //returns animal weight category
 	{
@@ -177,6 +175,7 @@ class Rescue
 	private int numPets;
 	
 	Rescue(String name, int maxAnimals){ //constructor for class
+		this.name = name;
 		animals = new Animal[maxAnimals];
 	}//end constructor
 	
@@ -259,7 +258,7 @@ class Rescue
 		PrintWriter fileWriter = new PrintWriter(outputFile);
 		for (int i = 0; i < animals.length; i++) 
 		{
-			fileWriter.println(animals[i].getName() + animals[i].getSpecies() + " " + animals[i].getWeight() + " " + animals[i].getDailyFood());
+			fileWriter.println(animals[i].getName() + " " +  animals[i].getSpecies() + " " + animals[i].getWeight() + " " + animals[i].getDailyFood());
 		}
 		fileWriter.close();
 		System.out.println("Data written to file: " + outputFile.getAbsolutePath());
