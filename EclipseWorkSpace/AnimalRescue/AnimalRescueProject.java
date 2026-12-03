@@ -148,15 +148,15 @@ class Animal //holds information for each animal
 				{
 					category = "Small";
 				} 
-				else if (this.weight > smallThreshold && this.weight < mediumThreshold)
+				else if (this.weight >= smallThreshold && this.weight < mediumThreshold)
 				{
 					category = "Medium";
 				}
-				else if (this.weight > mediumThreshold && this.weight < largeThreshold)
+				else if (this.weight >= mediumThreshold && this.weight < largeThreshold)
 				{
 					category = "Large";
 				}
-				else if (this.weight > largeThreshold)
+				else if (this.weight >= largeThreshold)
 				{
 					category = "Extra Large";
 				}
@@ -216,6 +216,7 @@ class Rescue
 			System.out.println("Weight category: " + animals[i].findWeightCategory());
 			System.out.println("Daily food amount" + animals[i].getDailyFood());
 			System.out.println("Weekly food amount" + animals[i].getWeeklyFood());
+			System.out.println("---------------------------------------");
 		}
 	} //end displayAnimalResults
 	
