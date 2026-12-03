@@ -13,14 +13,6 @@ public class AnimalRescueProject
 		double totalWeeklyFood = 0.0;
 		double average = 0.0;
 		
-		System.out.print("How many animals are in the rescue?");
-		animalNumber = (int)getValidDouble();
-		
-		String[] firstNames = new String[animalNumber];
-		double[] weights = new double[animalNumber];
-		String[] weightCategories = new String[animalNumber];
-		double[] dailyFoodAmount = new double[animalNumber];
-		double[] weeklyFoodAmount = new double[animalNumber];
 		
 		/**get user input to assign each animal's name, weight, and daily food amount
 		   repeats for animalNumber amount of times **/
@@ -39,20 +31,20 @@ public class AnimalRescueProject
 	} // end of main
 	public static void programOverview()//displays an overview of the program
 	{
-		System.out.println(" ************************************** \n Animal Rescue Center Analysis \n ************************************** \n The rescue employee enters the number of animals currently in the rescue\n\nFor each animal, the employee enters:\n- name\n- weight in pounds\ndaily food amount in cups \n \n The program analyzes the animal information to: \n - calculate each animal's weekly food amount \n - categorize each animal by weight: \n - 	Small: less than 20 lbs\n - 	Medium: 20 to less than 50 lbs \n -	Large: 50 to less than 100 lbs \n - 	Extra large: 100 lbs or greater");
+		System.out.println("**************************************\r\n"
+				+ "Animal Rescue Center Analysis\r\n"
+				+ "**************************************\r\n"
+				+ "Reads animal information from a text file\r\n"
+				+ "Displays each animal's weight category and weekly food\r\n"
+				+ "Calculates average daily and total weekly food\r\n"
+				+ "Writes rescue information and analysis to a file\r\n"
+				+ "");
 	}
 	
-	public static double getValidDouble() //gets user input for a double and checks if that double is above 0
+	public static void rescueSetUp(String fileName, Rescue rescueCenter)
 	{
-		double userInput = 0.0;
-		Scanner input = new Scanner(System.in);
-		do
-		{
-			userInput = input.nextDouble();
-		}
-		while (userInput <= 0.0);
-		return userInput;
-	} //end of getValidDouble
+		
+	}
 	
 	//calculates the weekly food amount for each animal 
 	public static double[] calculateWeeklyFood(double dailyFood[])//calculates the weekly food amount
@@ -89,31 +81,10 @@ public class AnimalRescueProject
 		return sum;
 	}// end of calculateSum
 	
-	public static double calculateAverage(double[] passedArray)
-	{
-		double sum = calculateSum(passedArray);
-		return sum / passedArray.length;
-	} //end of calculateAverage
+
 	
 	//prints the total weekly food, average, and names and daily food amounts of animals above the average daily food
-	public static void printProgramSummary(String[] names, double[] dailyFood, double totalWeekly, double average) 
-	{
-		System.out.println("*********** Program Summary ************");
-		System.out.println("Total weekly food: " + totalWeekly);
-		System.out.println("Average daily food: " + average);
-		System.out.println("\n \n Animals above average daily food:");
-		for (int i = 0; i < names.length; i++)
-		{
-			if (dailyFood[i] > average)
-			{
-				System.out.println("=================");
-				System.out.println("Animal " + i);
-				System.out.println("Name: " + names[i]);
-				System.out.println("Daily food amount: " + dailyFood[i]);
-				System.out.println("==================");
-			}
-		}
-	}// end of printProgramSummary
+
 	
 	public static void assignAnimalInformation(String[] names, double[] weight, double[] dailyFood)
 	{
@@ -174,7 +145,10 @@ class Animal //holds information for each animal
 	
 	void displayDetails()
 	{
-		System.out.println("");
+		System.out.println("Animal Name:" + name);
+		System.out.println("Animal Species:" + species);
+		System.out.println("Animal daily food amount:" + dailyFood);
+		System.out.println("Animal weekly food amount" + getWeeklyFood());
 	}
 	String findWeightCategory() //returns animal weight category
 	{
@@ -214,12 +188,21 @@ class Rescue
 	private String name;
 	private int numPets;
 	
-	String getName() //getter for rescue name
+	Rescue(String name, int maxAnimals){ //constructor for class
+		animals = new Animal[maxAnimals];
+	}//end constructor
+	
+	String getRescueName() //getter for rescue name
 	{
 		return this.name;
 	}//end getter
 	
-	void addPet(Animal newPet) //constructs a new animal in animals array
+	int getAnimalCount() //getter for numPets
+	{
+		return numPets;
+	}//end getter
+	
+	void addAnimal(Animal newPet) //constructs a new animal in animals array
 	{
 		if (numPets < animals.length)
 		{
@@ -230,4 +213,61 @@ class Rescue
 			System.out.println("Error: Cannot add new pet, " + this.name + " is full!");
 		}
 	} //end of addPet
-}
+	
+	void displayAnimalResults() //print individual animal statistics to console
+	{
+		System.out.println("========== Animal Second Chance Rescue Summary ==========");
+		System.out.println("Animal Rescue Name: " + name);
+		System.out.println("Maximum number of animals: " + animals.length);
+		System.out.println("Current number of animals: " + numPets);
+		System.out.println("====================================");
+		for (int i = 0; i < numPets; i++)
+		{
+			System.out.println("Name: " + animals[i].getName());
+			System.out.println("Species: " + animals[i].getSpecies());
+			System.out.println("Weight: " + animals[i].getWeight());
+			System.out.println("Weight category: " + animals[i].findWeightCategory());
+			System.out.println("Daily food amount" + animals[i].getDailyFood());
+			System.out.println("Weekly food amount" + animals[i].getWeeklyFood());
+		}
+	} //end displayAnimalResults
+	
+	double calculateTotalWeeklyFood() //calculates the total weekly food of all animals in the rescue
+	{
+		double weeklyFood = 0;
+		for (int i = 0; i < numPets; i++) {
+			weeklyFood = weeklyFood + animals[i].getWeeklyFood();
+		}
+		return weeklyFood;
+	} //end calculateTotalWeeklyFood
+	
+	double calculateAverageDailyFood() //calculates the average daily food of all animals in the rescue
+	{
+		double total = 0;
+		for (int i = 0; i < numPets; i++)
+		{
+			total = total + animals[i].getDailyFood();
+		}
+		return total/numPets;
+	} //end calculateAverageDailyFood
+	
+	void displayAnimalsAtOrAboveAverageDailyFood(double average) //displays the animals that have daily food amounts above or at the average
+	{
+		System.out.println("==============================================");
+		System.out.println("Animals at or above average daily food amount:");
+		for (int i = 0; i < numPets; i++)
+		{
+			if (animals[i].getDailyFood() >= average)
+			{
+				System.out.println(animals[i].getName() + " Daily food: " + animals[i].getDailyFood());
+			}
+		}
+		System.out.println("==============================================");
+	} //end displayAnimalsAtOrAboveAverageDailyFood
+	
+	void writeAnimalsToFile(String fileName) throws FileNotFoundException
+	{
+		
+	}
+	
+} //end Rescue class
