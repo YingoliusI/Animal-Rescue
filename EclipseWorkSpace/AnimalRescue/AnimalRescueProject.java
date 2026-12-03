@@ -8,25 +8,22 @@ public class AnimalRescueProject
 	public static void main(String[] args)
 	{
 		programOverview();
-		Scanner input = new Scanner(System.in);
-		int animalNumber;
-		double totalWeeklyFood = 0.0;
-		double average = 0.0;
-		
-		
-		/**get user input to assign each animal's name, weight, and daily food amount
-		   repeats for animalNumber amount of times **/
-		assignAnimalInformation(firstNames, weights, dailyFoodAmount);
-		
-		weeklyFoodAmount = calculateWeeklyFood(dailyFoodAmount);
-		weightCategories = assignWeightCategory(weights);
-		printAnimalSummary(firstNames, weights, weightCategories, dailyFoodAmount, weeklyFoodAmount);
-	
-		totalWeeklyFood = calculateSum(weeklyFoodAmount); //calculates total weekly food
-		average = calculateAverage(dailyFoodAmount); //calculates average of all animals' daily food
-		//print the total weekly food, average daily food, and displays animals at or above average
-		printProgramSummary(firstNames, dailyFoodAmount, totalWeeklyFood, average);		
-		input.close();
+		String fileName = "rescue2.txt";
+		try
+		{
+			System.out.println("\nTesting file: " + fileName);
+			Rescue newRescue = new Rescue("Second Chance Rescue", 3); //make new dealership
+			rescueSetUp(fileName, newRescue); 
+			newRescue.displayAnimalResults();
+			System.out.println("\nMost Expensive Car:");
+			newRescue.displayAnimalsAtOrAboveAverageDailyFood(newRescue.calculateAverageDailyFood());
+			String outputFileName = newRescue.getRescueName() + ".txt";
+			newRescue.writeAnimalsToFile(outputFileName);
+		} catch (FileNotFoundException exception)
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+		System.out.println("\nEnd of program");
 		
 	} // end of main
 	public static void programOverview()//displays an overview of the program
@@ -41,9 +38,20 @@ public class AnimalRescueProject
 				+ "");
 	}
 	
-	public static void rescueSetUp(String fileName, Rescue rescueCenter)
+	public static void rescueSetUp(String fileName, Rescue newRescue) throws FileNotFoundException 
 	{
-		
+		File inputFile = new File(fileName);
+		Scanner fileScanner = new Scanner(inputFile);
+		while (fileScanner.hasNext()) 
+		{
+			String name = fileScanner.next();
+			String species = fileScanner.next();
+			double weight = fileScanner.nextDouble();
+			double dailyFood = fileScanner.nextDouble();
+			Animal pet = new Animal(name, species, weight, dailyFood);
+			newRescue.addAnimal(pet);
+		}
+		fileScanner.close();
 	}
 	
 	//calculates the weekly food amount for each animal 
@@ -80,27 +88,7 @@ public class AnimalRescueProject
 		}
 		return sum;
 	}// end of calculateSum
-	
 
-	
-	//prints the total weekly food, average, and names and daily food amounts of animals above the average daily food
-
-	
-	public static void assignAnimalInformation(String[] names, double[] weight, double[] dailyFood)
-	{
-		Scanner input = new Scanner(System.in);
-		for (int i = 0; i < names.length; i++)
-		{
-			System.out.print("Enter animal " + (i+1) + " name: ");
-			names[i] = input.next();
-			
-			System.out.print("Enter animal" + (i+1) + " weight: ");
-			weight[i] = getValidDouble();
-			
-			System.out.print("Enter animal " + (i+1) + " daily food: ");
-			dailyFood[i] = getValidDouble();
-		}
-	} //end of assignAnimalInformation
 }// end of class
 
 class Animal //holds information for each animal
@@ -265,9 +253,16 @@ class Rescue
 		System.out.println("==============================================");
 	} //end displayAnimalsAtOrAboveAverageDailyFood
 	
-	void writeAnimalsToFile(String fileName) throws FileNotFoundException
+	void writeAnimalsToFile(String outputFileName) throws FileNotFoundException
 	{
-		
+		File outputFile = new File(outputFileName);
+		PrintWriter fileWriter = new PrintWriter(outputFile);
+		for (int i = 0; i < animals.length; i++) 
+		{
+			fileWriter.println(animals[i].getName() + animals[i].getSpecies() + " " + animals[i].getWeight() + " " + animals[i].getDailyFood());
+		}
+		fileWriter.close();
+		System.out.println("Data written to file: " + outputFile.getAbsolutePath());
 	}
 	
 } //end Rescue class
