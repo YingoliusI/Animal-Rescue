@@ -12,7 +12,7 @@ public class AnimalRescueProject
 		try
 		{
 			System.out.println("\nTesting file: " + fileName);
-			Rescue newRescue = new Rescue("Second Chance Rescue", 3); //make new dealership
+			Rescue newRescue = new Rescue("Second Chance Rescue", 3); //make new Rescue
 			rescueSetUp(fileName, newRescue); 
 			newRescue.displayAnimalResults();
 			newRescue.displayAnimalsAtOrAboveAverageDailyFood(newRescue.calculateAverageDailyFood());
