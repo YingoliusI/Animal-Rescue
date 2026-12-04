@@ -12,7 +12,7 @@ public class AnimalRescueProject
 		try
 		{
 			System.out.println("\nTesting file: " + fileName);
-			Rescue newRescue = new Rescue("Second Chance Rescue", 3); //make new Rescue
+			Rescue newRescue = new Rescue("Second Chance Rescue", 5); //make new Rescue
 			rescueSetUp(fileName, newRescue); 
 			newRescue.displayAnimalResults();
 			newRescue.displayAnimalsAtOrAboveAverageDailyFood(newRescue.calculateAverageDailyFood());
@@ -203,7 +203,7 @@ class Rescue
 	
 	void displayAnimalResults() //print individual animal statistics to console
 	{
-		System.out.println("========== Animal Second Chance Rescue Summary ==========");
+		System.out.println("========== Animal " + name + " Summary ==========");
 		System.out.println("Animal Rescue Name: " + name);
 		System.out.println("Maximum number of animals: " + animals.length);
 		System.out.println("Current number of animals: " + numPets);
@@ -214,8 +214,8 @@ class Rescue
 			System.out.println("Species: " + animals[i].getSpecies());
 			System.out.println("Weight: " + animals[i].getWeight());
 			System.out.println("Weight category: " + animals[i].findWeightCategory());
-			System.out.println("Daily food amount" + animals[i].getDailyFood());
-			System.out.println("Weekly food amount" + animals[i].getWeeklyFood());
+			System.out.println("Daily food amount: " + animals[i].getDailyFood());
+			System.out.println("Weekly food amount: " + animals[i].getWeeklyFood());
 			System.out.println("---------------------------------------");
 		}
 	} //end displayAnimalResults
@@ -242,7 +242,7 @@ class Rescue
 	void displayAnimalsAtOrAboveAverageDailyFood(double average) //displays the animals that have daily food amounts above or at the average
 	{
 		System.out.println("==============================================");
-		System.out.println("Animals at or above average daily food amount:");
+		System.out.println("Animals at or above average daily food amount: ");
 		for (int i = 0; i < numPets; i++)
 		{
 			if (animals[i].getDailyFood() >= average)
@@ -257,7 +257,7 @@ class Rescue
 	{
 		File outputFile = new File(outputFileName);
 		PrintWriter fileWriter = new PrintWriter(outputFile);
-		for (int i = 0; i < animals.length; i++) 
+		for (int i = 0; i < numPets; i++) 
 		{
 			fileWriter.println(animals[i].getName() + " " +  animals[i].getSpecies() + " " + animals[i].getWeight() + " " + animals[i].getDailyFood());
 		}

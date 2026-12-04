@@ -2,3 +2,4 @@ Shelly Dog 55.6 3.4
 Frankie Cat 15.2 1.0
 Albert T-rex 5100.0 50.3
 Philbert Horse 302.0 9.2
+Gilbert Fish 2.3 0.1
