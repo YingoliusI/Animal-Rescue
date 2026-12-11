@@ -51,41 +51,7 @@ public class AnimalRescueProject
 		}
 		fileScanner.close();
 	}
-	
-	//calculates the weekly food amount for each animal 
-	public static double[] calculateWeeklyFood(double dailyFood[])//calculates the weekly food amount
-	{
-		//new array for weeklyFood - length of passed array
-		double[] weeklyFood = new double[dailyFood.length];
-		
-		for (int count = 0; count < dailyFood.length; count++)
-		{
-			weeklyFood[count] = dailyFood[count] * 7;
-		}
-		return weeklyFood;
-	} //end of calculateWeeklyFood
-	
-	//Assigns each animal a weight category
-	
- 
-	public static void printAnimalSummary(String[] name, double[] weight, String[] weightCategory, double[] dailyFood, double[] weeklyFood)
-	{
-		for (int i = 0; i < name.length; i++)
-		{
-			System.out.print("====Animal " + i + " Summary==== \n \n Name: " + name[i] + " \n Weight:" + weight[i] + " \n Weight Category: " + weightCategory[i] + " \n Daily food amount: " + dailyFood[i] + " \n Weekly food amount: " + weeklyFood[i] + "\n ==============");
-		}
-	}// end of printAnimalSummary
-	
-	//calculate the sum of all numbers in an array
-	public static double calculateSum(double[] numbers)
-	{
-		double sum = 0.0;
-		for (int i = 0; i < numbers.length; i++)
-		{
-			sum = sum + numbers[i];
-		}
-		return sum;
-	}// end of calculateSum
+
 
 }// end of class
 
@@ -136,6 +102,7 @@ class Animal //holds information for each animal
 		System.out.println("Animal daily food amount: " + dailyFood);
 		System.out.println("Animal weekly food amount: " + getWeeklyFood());
 	}
+	
 	String findWeightCategory() //returns animal weight category
 	{
 			//assign thresholds for each category
@@ -166,6 +133,7 @@ class Animal //holds information for each animal
 				}
 			return category; 
 		} //end of assignWeightCategory
+	
 } //end Animal class
 
 class Rescue
@@ -199,7 +167,7 @@ class Rescue
 		{
 			System.out.println("Error: Cannot add new pet, " + this.name + " is full!");
 		}
-	} //end of addPet
+	} //end of addAnimal
 	
 	void displayAnimalResults() //print individual animal statistics to console
 	{
@@ -253,7 +221,7 @@ class Rescue
 		System.out.println("==============================================");
 	} //end displayAnimalsAtOrAboveAverageDailyFood
 	
-	void writeAnimalsToFile(String outputFileName) throws FileNotFoundException
+	void writeAnimalsToFile(String outputFileName) throws FileNotFoundException //writes each animal's information to a file
 	{
 		File outputFile = new File(outputFileName);
 		PrintWriter fileWriter = new PrintWriter(outputFile);
@@ -263,6 +231,6 @@ class Rescue
 		}
 		fileWriter.close();
 		System.out.println("Data written to file: " + outputFile.getAbsolutePath());
-	}
+	} //end writeAnimalsToFile
 	
 } //end Rescue class
